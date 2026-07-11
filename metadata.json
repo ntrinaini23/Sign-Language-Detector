@@ -1,0 +1,6 @@
+{
+  "name": "Sign Language Predictive Communicator",
+  "description": "Real-time sign language recognition with MediaPipe landmark tracking, predictive autocomplete, and text-to-speech output.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

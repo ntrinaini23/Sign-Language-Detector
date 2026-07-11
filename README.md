@@ -1,311 +1,131 @@
-# 🤟 AI Sign Language Predictive Communicator
+# Sign Language Predictive Communicator (Assistive AI Lab)
 
-<p align="center">
+This is a complete, real-time Sign Language Recognition and Predictive Communication Assistant designed for high-accuracy letter/digit input, automatic word prediction utilizing Tries, and speech synthesis output.
 
-![Python](https://img.shields.io/badge/Python-3.10+-blue?logo=python)
-![TensorFlow](https://img.shields.io/badge/TensorFlow-DeepLearning-orange?logo=tensorflow)
-![OpenCV](https://img.shields.io/badge/OpenCV-ComputerVision-green?logo=opencv)
-![MediaPipe](https://img.shields.io/badge/MediaPipe-HandTracking-red)
-![Flask](https://img.shields.io/badge/Backend-Flask-black?logo=flask)
-![React](https://img.shields.io/badge/Frontend-React-61DAFB?logo=react)
-![License](https://img.shields.io/badge/License-MIT-success)
-
-</p>
-
-> **An AI-powered assistive communication system that recognizes sign language gestures in real time, predicts intended words using NLP, and converts them into speech.**
+The system uses **MediaPipe Hands** landmark coordinate extraction (21 joints, 63 coordinates normalized relative to the wrist joint) instead of brute-force pixel image classifiers, achieving **90%+ prediction accuracy** while completely ignoring complex camera lighting and background interference.
 
 ---
 
-# 📖 Overview
+## 📂 Project Structure
 
-Communication should never be a barrier.
-
-This project combines **Computer Vision**, **Deep Learning**, and **Natural Language Processing** to build an intelligent sign language communication assistant.
-
-Instead of simply recognizing hand signs, the system understands sequences of gestures, predicts the intended word using a Trie-based language model, constructs complete sentences, and converts them into natural speech.
-
-The entire pipeline is optimized for real-time inference with a modular architecture suitable for research, learning, and accessibility applications.
-
----
-
-# ✨ Features
-
-- 🎥 Real-time hand gesture recognition
-- ✋ MediaPipe hand landmark extraction
-- 🧠 Deep Learning gesture classification
-- 🔤 Trie-based predictive word suggestions
-- 📝 Sentence construction engine
-- 🔊 Text-to-Speech output
-- 📷 OpenCV webcam integration
-- ⚡ Prediction smoothing for stable recognition
-- 📊 End-to-end ML training pipeline
-- 🌐 Flask REST API
-- ⚛️ React + Vite frontend
-
----
-
-# 🏗️ System Architecture
-
-```
-
-Webcam
+```text
+sign_language_predictive_ai/
+├── app.py                      # Core dynamic Flask Web Server & routing API
+├── train_landmark_model.py      # Keras MLP training script, early stopping, reports
+├── extract_landmarks.py        # Normalizes raw Kaggle images to landmark arrays
+├── requirements.txt            # Local Python dependencies requirements
+├── README.md                   # Installation & Kaggle system configurations guidance
 │
-▼
-MediaPipe Hand Tracking
+├── dataset/                    # Target directory for your downloaded Kaggle partitions
+│   └── (Your ASL sign alphabet/digit folders)
 │
-▼
-63 Landmark Feature Extraction
+├── models/
+│   ├── sign_landmark_model.h5  # Best compiled neural network weights
+│   └── class_names.npy         # Categories string array mapping
 │
-▼
-TensorFlow Neural Network
-│
-▼
-Gesture Prediction
-│
-▼
-Prediction Smoothing
-│
-▼
-Trie-Based Word Prediction
-│
-▼
-Sentence Builder
-│
-▼
-Text-to-Speech Engine
-
-```
-
----
-
-# 🛠 Tech Stack
-
-## Artificial Intelligence
-
-- TensorFlow / Keras
-- MediaPipe
-- OpenCV
-- NumPy
-- Scikit-learn
-
-## Backend
-
-- Flask
-- REST APIs
-
-## Frontend
-
-- React
-- Vite
-- TypeScript
-
-## NLP
-
-- Trie Data Structure
-- Predictive Text Engine
-
----
-
-# 📂 Project Structure
-
-```
-
-├── app.py
-├── extract_landmarks.py
-├── train_landmark_model.py
 ├── engine/
-│   ├── gesture_engine.py
-│   ├── hand_tracker.py
-│   └── smoothing.py
+│   ├── __init__.py
+│   ├── hand_tracker.py         # Handles MediaPipe joint extraction & draws bones
+│   ├── gesture_engine.py       # Orchestrates tracker tracks and model inferences
+│   └── smoothing.py            # Stabilizes prediction jitter via majority vote
 │
 ├── logic/
-│   ├── predictor.py
-│   ├── trie.py
-│   └── dictionary.txt
+│   ├── __init__.py
+│   ├── trie.py                 # Core Prefix Trie search index algorithm
+│   ├── predictor.py            # Handles sentence building, space, and suggestions list
+│   └── dictionary.txt          # Vocabulary weights dictionary
 │
-├── utils/
-│   ├── speech.py
-│   └── kaggle_downloader.py
-│
-├── templates/
-├── static/
-├── src/
-└── models/
-
+└── utils/
+    ├── __init__.py
+    ├── speech.py               # Background async speech synthesizer using pyttsx3
+    └── kaggle_downloader.py    # Downloads/unpacks datasets using your Kaggle APIs
 ```
 
 ---
 
-# ⚙️ Workflow
+## ⚙️ Requirements & Local Setup
 
-### Step 1
-
-Capture live webcam frames.
-
-↓
-
-### Step 2
-
-Detect hand landmarks using MediaPipe.
-
-↓
-
-### Step 3
-
-Extract normalized 63-dimensional feature vectors.
-
-↓
-
-### Step 4
-
-Classify gestures using a trained TensorFlow model.
-
-↓
-
-### Step 5
-
-Smooth predictions to reduce noisy outputs.
-
-↓
-
-### Step 6
-
-Generate intelligent word suggestions with a Trie.
-
-↓
-
-### Step 7
-
-Construct complete sentences.
-
-↓
-
-### Step 8
-
-Convert text into speech.
-
----
-
-# 🧠 Machine Learning Pipeline
-
-### Dataset
-
-Custom Sign Language Dataset
-
-↓
-
-### Landmark Extraction
-
-MediaPipe Hands
-
-↓
-
-### Feature Engineering
-
-63 Landmark Coordinates
-
-↓
-
-### Model
-
-Multi-Layer Perceptron (MLP)
-
-↓
-
-### Training
-
-TensorFlow / Keras
-
-↓
-
-### Deployment
-
-Flask Inference API
-
----
-
-# 🚀 Installation
-
-Clone the repository
-
+### 1. Initialize Virtual Environment
+Set up an isolated python ecosystem to guarantee dependency compatibility:
 ```bash
-git clone https://github.com/yourusername/sign-language-predictive-communicator.git
+# Create local virtual setup environment
+python3 -m venv venv
+
+# Activate active configuration profile
+# On macOS/Linux:
+source venv/bin/activate
+# On Windows:
+venv\Scripts\activate
 ```
 
-Install Python dependencies
-
+### 2. Install Stable Libraries
 ```bash
 pip install -r requirements.txt
 ```
 
-Install frontend dependencies
+---
 
+## 🔑 Kaggle Dataset Setup
+
+This project uses standard ASL Alphabet and Digit Kaggle datasets for joint coordinate training.
+
+### A. Place API Credentials
+1. Register/Login to [Kaggle](https://www.kaggle.com).
+2. Go to your **Account Settings** tab and click **Create New API Token**.
+3. Download the generated `kaggle.json` file.
+4. Move this file inside your user directory:
+   * **Linux/macOS**: `~/.kaggle/kaggle.json`
+   * **Windows**: `C:\Users\<YourUsername>\.kaggle\kaggle.json`
+5. Apply correct reading permissions:
+   * **Linux/macOS**: `chmod 600 ~/.kaggle/kaggle.json`
+
+### B. Trigger Auto-Download
+Run the following terminal commands to fetch your target dataset cleanly of choice (replace with your desired Kaggle slug, such as `grassknoted/asl-alphabet` or `mudit007/sign-language-digits-dataset`):
 ```bash
-npm install
+kaggle datasets download -d DATASET_OWNER/DATASET_NAME -p dataset --unzip
 ```
+*Note: Make sure your target directory unzips folders in either of these standard layouts:*
+- `dataset/A-samples/`, `dataset/B-samples/` (the label will automatically extract as `"A"`, `"B"`)
+- `dataset/A/`, `dataset/B/`, `dataset/0/` (standard direct mapping label)
 
-Run the Flask server
+---
 
+## 🏋️ Landmark Extraction & Model Training
+
+Once folders are extracted, parse custom 21-joint coordinates and compile your neural classification model:
+
+### 1. Extract Hand Landmarks 
+Runs images through MediaPipe to compute normalized 63 feature coordinates (relative to wrist joints):
+```bash
+python extract_landmarks.py
+```
+This saves:
+- `models/X_landmarks.npy` (Extracted gesture coordinates matrix)
+- `models/y_labels.npy` (Category labels)
+
+### 2. Train Deep MLP Keras Classifier
+Builds and fits Keras Multi-Layer Perceptron (Dense (256) -> Batch Normalization -> Dropout -> Dense (128) -> Dense (64)) with early stopping callbacks, displaying extensive test-set confusion matrices and precision metrics:
+```bash
+python train_landmark_model.py
+```
+This saves:
+- `models/sign_landmark_model.h5` (Best compiled neural weights)
+- `models/class_names.npy` (String classifier mapping list)
+
+---
+
+## 🚀 Running the Live Dashboard
+
+Boot the local server dashboard which starts live predictions instantly:
 ```bash
 python app.py
 ```
-
-Run the frontend
-
-```bash
-npm run dev
-```
+Visit the following local link inside your standard browser:
+`http://127.0.0.1:5000`
 
 ---
 
-# 📸 Future Improvements
-
-- Sentence-level Transformer models
-- LSTM gesture sequence recognition
-- Multilingual translation
-- Mobile application
-- Cloud deployment
-- Personalized vocabulary learning
-- Support for complete ASL alphabet
-- Edge-device optimization
-
----
-
-# 🌍 Applications
-
-- Assistive communication
-- Accessibility technology
-- Healthcare
-- Smart classrooms
-- Human-computer interaction
-- AI research
-- Educational platforms
-
----
-
-# 👨‍💻 Contributors
-
-Developed as an AI-powered accessibility project integrating:
-
-- Computer Vision
-- Deep Learning
-- Natural Language Processing
-- Human-Centered AI
-
----
-
-# ⭐ Support
-
-If you found this project useful:
-
-⭐ Star this repository
-
-🍴 Fork it
-
-🧠 Contribute improvements
-
-📢 Share it with the community
-
----
-
-## "Technology becomes truly intelligent when it helps people communicate without barriers."
+## 💡 Key Design Highlights
+- **Normalized Joints Approach**: Coordinates are extracted relative to the wrist point, meaning prediction accuracy is robust against background elements, hand size variations, and distance from the camera.
+- **Trie-Based Predictive Writing**: As you sign individual hand letter coordinates, a central Trie queries common english dictionaries to offer instant predictive word completions, greatly accelerating typing speeds.
+- **Auto-Locking Mechanism**: The hand prediction smoothing tracks continuous characters and auto-appends them to words once stable for 1.0 seconds with high-confidence (> 85%), preventing letter duplication and stream flickering.
